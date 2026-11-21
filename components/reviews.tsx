@@ -20,17 +20,17 @@ export function Reviews() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex flex-col justify-center w-full max-w-md rounded-3xl border border-zinc-800 bg-zinc-900/60 px-8 pt-16 pb-10 text-center"
+              className="relative flex flex-col w-full max-w-md rounded-3xl border border-zinc-800 bg-zinc-900/60 px-8 pt-16 pb-10 text-center"
             >
               <img
                 src={review.photo}
                 alt={review.name}
                 className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full object-cover object-top ring-2 ring-ember ring-offset-4 ring-offset-zinc-950"
               />
-              <blockquote className="text-lg italic text-zinc-300 leading-relaxed text-balance">
+              <blockquote className="flex-1 flex items-center justify-center text-lg italic text-zinc-300 leading-relaxed text-balance">
                 „{review.quote}“
               </blockquote>
-              <figcaption className="mt-6">
+              <figcaption className="mt-8 pt-6 border-t border-zinc-800">
                 <div className="font-display font-semibold text-ember">{review.name}</div>
                 <div className="mt-1 text-sm text-zinc-500">{review.role}</div>
               </figcaption>
