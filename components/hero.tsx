@@ -53,6 +53,7 @@ const bubbles = [
   { pos: "left-[-3%] top-[42%]", size: "w-[14cqw]", ring: "bg-amber-200/15", delay: 1.05, float: 6 },
   { pos: "left-[4%] top-[80%]", size: "w-[17cqw]", ring: "bg-rose-200/15", delay: 1.2, float: 7 },
   { pos: "right-[-2%] top-[16%]", size: "w-[17cqw]", ring: "bg-sky-200/15", delay: 1.35, float: 5.5 },
+  { pos: "right-[-3%] top-[58%]", size: "w-[14cqw]", ring: "bg-violet-200/15", delay: 1.5, float: 6.5 },
 ]
 
 function Bubble({
@@ -205,7 +206,7 @@ export function Hero() {
 
 
           {/* Client faces and logos */}
-          {t.reviews.items.map((r, i) => (
+          {t.reviews.items.slice(0, bubbles.length).map((r, i) => (
             <Bubble key={r.name} className={cn(bubbles[i].pos, bubbles[i].size)} {...bubbles[i]}>
               <img src={r.photo} alt={r.name} className="w-full h-full object-cover object-top" />
             </Bubble>

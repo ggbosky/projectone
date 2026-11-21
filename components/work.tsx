@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { useI18n } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 import { SectionHeading } from "@/components/section-heading"
 
 export function Work() {
@@ -13,7 +14,7 @@ export function Work() {
         <SectionHeading title={t.work.title} sub={t.work.sub} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
-          {t.work.items.map((item) => (
+          {t.work.items.map((item, i, all) => (
             <motion.a
               key={item.name}
               href={item.url}
@@ -23,7 +24,11 @@ export function Work() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="group block"
+              className={cn(
+                "group block",
+                // An odd last card sits centred under the others instead of hanging on the left.
+                all.length % 2 === 1 && i === all.length - 1 && "md:col-span-2 md:w-[calc(50%-1rem)] md:mx-auto",
+              )}
             >
               <div className="relative rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors duration-300 group-hover:border-zinc-700">
                 {/* Browser chrome */}

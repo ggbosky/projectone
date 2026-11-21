@@ -58,6 +58,12 @@ const cs = {
     sub: "Weby, které jsme spustili. Klikněte a proklikejte si je.",
     items: [
       {
+        name: "Matěj Kolb",
+        type: "Web · Osobní značka",
+        image: "/work/matejkolb.jpg",
+        url: "https://www.matejkolb.cz/",
+      },
+      {
         name: "ALDA — Aleš Javorský",
         type: "Web · Portfolio videostřihače",
         image: "/work/aldastrih.jpg",
@@ -118,6 +124,12 @@ const cs = {
   reviews: {
     title: "Co říkají klienti",
     items: [
+      {
+        quote: "S Karlem jsem spolupracoval na tvorbě webu pro svou osobní značku a s výsledkem jsem moc spokojený. Chtěl jsem na jednom místě představit sebe, své projekty i osobní zájmy a výsledný web to dobře vystihuje. Oceňuji, že se Karel při přípravě zajímal o mou představu a o to, co chci na stránkách prezentovat. Mám radost z webu, který mě vystihuje a zároveň působí profesionálně. Děkuji za spolupráci a Karla rád doporučuji dál! 👍",
+        name: "Matěj Kolb",
+        role: "Digitální marketing · matejkolb.cz",
+        photo: "/reviews/matej-kolb.jpg",
+      },
       {
         quote: "To je naprostý masterpiece Karle 🤩",
         name: "Aleš Javorský",
@@ -417,6 +429,12 @@ const en: Dictionary = {
     sub: "Websites we've launched. Click through them.",
     items: [
       {
+        name: "Matěj Kolb",
+        type: "Web · Personal brand",
+        image: "/work/matejkolb.jpg",
+        url: "https://www.matejkolb.cz/",
+      },
+      {
         name: "ALDA — Aleš Javorský",
         type: "Web · Video editor portfolio",
         image: "/work/aldastrih.jpg",
@@ -477,6 +495,12 @@ const en: Dictionary = {
   reviews: {
     title: "What clients say",
     items: [
+      {
+        quote: "I worked with Karel on a website for my personal brand and I'm very happy with the result. I wanted to present myself, my projects and my personal interests in one place, and the website captures that well. I appreciate that Karel took an interest in my vision and in what I wanted to show on the site. I'm glad to have a website that represents me and looks professional at the same time. Thanks for the collaboration, and I'm happy to recommend Karel! 👍",
+        name: "Matěj Kolb",
+        role: "Digital marketing · matejkolb.cz",
+        photo: "/reviews/matej-kolb.jpg",
+      },
       {
         quote: "This is an absolute masterpiece, Karel 🤩",
         name: "Aleš Javorský",
