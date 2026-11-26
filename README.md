@@ -13,22 +13,15 @@ npm run build && npm start
 ## Kde co upravit
 
 - `lib/dictionary.ts` – všechny texty v CZ a EN (služby, projekty, ceník, FAQ…)
-- `lib/site.ts` – e-mail, telefon, lokalita, sociální sítě
-- `components/work.tsx` – generované náhledy projektů → nahraďte skutečnými screenshoty
-- `components/contact.tsx` – formulář zatím odesílá přes `mailto:`; pro serverové odesílání nahraďte `handleSubmit` voláním API (Resend, Formspree…)
-- `app/globals.css` – barvy (akcent `--ember`)
+- `lib/site.ts` – e-mail, Instagram, údaje provozovatele, cesty k právním stránkám
+- `public/work/`, `public/reviews/`, `public/hero/` – screenshoty projektů, fotky klientů a náhledy do telefonů v úvodu
+- `public/og.png` – obrázek pro sdílení odkazu na sociálních sítích
+- `public/_headers` – bezpečnostní HTTP hlavičky (Cloudflare Pages)
+- `app/globals.css` – barvy (akcent `--ember`) a fonty
 
-## Nasazení (GitHub Pages + projectwo.com)
+## Nasazení (Cloudflare Pages + projectwo.com)
 
-Web se při každém pushi automaticky sestaví a nasadí přes GitHub Actions (`.github/workflows/deploy.yml`).
-
-Jednorázové nastavení:
-
-1. GitHub → repozitář → **Settings → Pages** → *Build and deployment* → Source: **GitHub Actions**.
-2. Ve stejné sekci do *Custom domain* napsat `projectwo.com` a uložit (soubor `public/CNAME` už je připravený). Po ověření zapnout **Enforce HTTPS**.
-3. U registrátora domény nastavit DNS:
-   - `A` záznamy pro `projectwo.com` (@): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` pro `www`: `ggbosky.github.io`
+Cloudflare Pages při každém pushi do větve `claude/hopeful-rubin-pikiay` web sestaví (`npm run build`, výstup `out`, `NODE_VERSION=22`) a nasadí na projectwo.com. DNS domény spravuje Cloudflare.
 
 ## Kontaktní formulář
 
