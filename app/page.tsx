@@ -7,7 +7,6 @@ import { Hero } from "@/components/hero"
 import { Services } from "@/components/services"
 import { Work } from "@/components/work"
 import { Reviews } from "@/components/reviews"
-import { StylePicker } from "@/components/style-picker"
 import { Process } from "@/components/process"
 import { Pricing } from "@/components/pricing"
 import { Faq } from "@/components/faq"
@@ -23,7 +22,6 @@ export default function Home() {
           <Hero />
           <Services />
           <Work />
-          <StylePicker />
           <Reviews />
           <Process />
           <Pricing />

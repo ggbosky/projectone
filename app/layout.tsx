@@ -12,10 +12,21 @@ export const metadata: Metadata = {
   title: dictionaries.cs.meta.title,
   description: dictionaries.cs.meta.description,
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
+  alternates: { canonical: "/" },
   openGraph: {
     title: dictionaries.cs.meta.title,
     description: dictionaries.cs.meta.description,
     type: "website",
+    url: "/",
+    siteName: "Project Two",
+    locale: "cs_CZ",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Project Two — Váš web postavíme osobně" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: dictionaries.cs.meta.title,
+    description: dictionaries.cs.meta.description,
+    images: ["/og.png"],
   },
 }
 

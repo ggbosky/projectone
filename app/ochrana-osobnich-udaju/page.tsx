@@ -5,6 +5,7 @@ import { site } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Zásady ochrany osobních údajů — Project Two",
   description: "Jak Project Two zpracovává osobní údaje z poptávkového formuláře a při návštěvě webu projectwo.com.",
+  alternates: { canonical: "/ochrana-osobnich-udaju" },
 }
 
 const { operator, email } = site

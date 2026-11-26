@@ -31,7 +31,7 @@ export function Pricing() {
       <div className="max-w-6xl mx-auto">
         <SectionHeading title={t.pricing.title} sub={t.pricing.sub} className="mb-10" />
 
-        <div className="flex justify-center mb-12">
+        <div className="flex mb-12">
           <div className="inline-flex items-center p-1 rounded-full bg-zinc-900 border border-zinc-800">
             {(["web", "care"] as const).map((key) => (
               <button

@@ -12,7 +12,7 @@ export function Reviews() {
       <div className="max-w-6xl mx-auto">
         <SectionHeading title={t.reviews.title} className="mb-20" />
 
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-16">
           {t.reviews.items.map((review, index) => (
             <motion.figure
               key={review.name}
@@ -20,7 +20,7 @@ export function Reviews() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex flex-col w-full max-w-md rounded-3xl border border-zinc-800 bg-zinc-900/60 px-8 pt-16 pb-10 text-center"
+              className="relative flex flex-col w-full rounded-3xl border border-zinc-800 bg-zinc-900/60 px-8 pt-16 pb-10 text-center"
             >
               <img
                 src={review.photo}
@@ -33,6 +33,9 @@ export function Reviews() {
               <figcaption className="mt-8 pt-6 border-t border-zinc-800">
                 <div className="font-display font-semibold text-ember">{review.name}</div>
                 <div className="mt-1 text-sm text-zinc-500">{review.role}</div>
+                {"tag" in review && (
+                  <div className="mt-2 inline-block px-2 py-0.5 rounded-full border border-zinc-700 text-[11px] text-zinc-400">{review.tag}</div>
+                )}
               </figcaption>
             </motion.figure>
           ))}

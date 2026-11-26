@@ -5,6 +5,7 @@ import { site } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Informace o cookies — Project Two",
   description: "Jaké cookies a podobné technologie používá web projectwo.com.",
+  alternates: { canonical: "/cookies" },
 }
 
 const { operator, email } = site

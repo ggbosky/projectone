@@ -56,7 +56,14 @@ export function Work() {
                   <h3 className="font-display text-xl font-semibold text-white group-hover:text-ember transition-colors">
                     {item.name}
                   </h3>
-                  <p className="text-sm text-zinc-500 mt-1">{item.type}</p>
+                  <p className="text-sm text-zinc-500 mt-1">
+                    {item.type}
+                    {"tag" in item && (
+                      <span className="ml-2 inline-block align-middle px-2 py-0.5 rounded-full border border-zinc-700 text-[11px] text-zinc-400">
+                        {item.tag}
+                      </span>
+                    )}
+                  </p>
               </div>
             </motion.a>
           ))}
