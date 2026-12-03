@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Project Two",
     locale: "cs_CZ",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Project Two — weby pro firmy, živnostníky a osobní značky" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Project Two — Váš web postavíme osobně" }],
   },
   twitter: {
     card: "summary_large_image",

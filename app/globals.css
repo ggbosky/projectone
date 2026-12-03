@@ -327,3 +327,26 @@
   background: rgb(39 39 42);
   color: rgb(228 228 231);
 }
+
+/* Gentle floating for hero mockups: runs on the compositor (transform only), so it stays smooth */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}
