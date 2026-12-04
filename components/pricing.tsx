@@ -91,7 +91,7 @@ export function Pricing() {
                     {"price" in plan && (
                       <p className="mt-5 flex items-baseline gap-1.5">
                         <span className="text-sm text-zinc-500">{t.pricing.from}</span>
-                        <span className="font-display text-2xl font-semibold tracking-tight text-white">{plan.price}</span>
+                        <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-white">{plan.price}</span>
                       </p>
                     )}
                   </div>

@@ -70,6 +70,13 @@ export function Navbar() {
   })
 
   return (
+    <>
+    <a
+      href="#obsah"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-zinc-950 focus:font-medium"
+    >
+      {t.nav.skip}
+    </a>
     <motion.header
       initial={{ y: -100, opacity: 0 }}
       animate={hidden ? { y: "-150%", opacity: 0 } : { y: 0, opacity: 1 }}
@@ -143,5 +150,6 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </motion.header>
+    </>
   )
 }

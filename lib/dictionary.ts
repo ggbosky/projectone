@@ -16,6 +16,7 @@ const cs = {
     ],
     cta: "Začít spolupráci",
     menu: "Otevřít menu",
+    skip: "Přeskočit na obsah",
   },
   hero: {
     line1: "Váš web",
@@ -285,6 +286,7 @@ const en: Dictionary = {
     ],
     cta: "Work with us",
     menu: "Open menu",
+    skip: "Skip to content",
   },
   hero: {
     line1: "Your website,",

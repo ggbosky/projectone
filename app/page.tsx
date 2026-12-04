@@ -18,7 +18,7 @@ export default function Home() {
     <I18nProvider>
       <MotionConfig reducedMotion="user">
         <Navbar />
-        <main className="min-h-screen bg-zinc-950">
+        <main id="obsah" className="min-h-screen bg-zinc-950">
           <Hero />
           <Services />
           <Work />

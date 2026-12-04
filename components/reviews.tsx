@@ -27,7 +27,7 @@ export function Reviews() {
                 alt={review.name}
                 className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full object-cover object-top ring-2 ring-ember ring-offset-4 ring-offset-zinc-950"
               />
-              <blockquote className="flex-1 flex items-center justify-center text-lg italic text-zinc-300 leading-relaxed text-balance">
+              <blockquote className="flex-1 flex items-center justify-center text-lg text-zinc-300 leading-relaxed text-balance">
                 „{review.quote}“
               </blockquote>
               <figcaption className="mt-8 pt-6 border-t border-zinc-800">
