@@ -14,8 +14,10 @@ const cs = {
       { label: "Ceník", href: "#cenik" },
       { label: "Časté dotazy", href: "#faq" },
     ],
-    cta: "Začít spolupráci",
+    cta: "Napsat nám",
     menu: "Otevřít menu",
+    prev: "Předchozí",
+    next: "Další",
     skip: "Přeskočit na obsah",
   },
   hero: {
@@ -25,9 +27,26 @@ const cs = {
     sub: "Žádná agentura. Píšete přímo lidem, kteří na vašem webu dělají. Za dva až tři týdny je online.",
     primary: "Napsat nám",
     previews: "Ukázky webů našich klientů",
+    badge: "Weby · E-shopy · Redesign · Aplikace",
+    brief: {
+      title: "Popište svůj projekt",
+      text: "Pár vět stačí. Ozveme se e-mailem s návrhem a cenou.",
+      tag: "Zdarma",
+      placeholder: "Např. potřebuji web pro kavárnu s menu a rezervacemi…",
+      send: "Pokračovat",
+    },
+    latest: {
+      title: "Naše poslední práce",
+      text: "Weby, které jsme nedávno spustili.",
+      tag: "Reference",
+      all: "Všechny projekty",
+    },
+    clients: "Weby, které už běží",
   },
   services: {
     title: "Co pro vás uděláme",
+    eyebrow: "Služby",
+    accent: "Od návrhu po správu.",
     sub: "Weby, e-shopy, redesigny i webové aplikace. Navrhneme je, postavíme, spustíme a postaráme se o ně, takže nemusíte zvlášť shánět grafika, programátora a správce.",
     design: {
       title: "Design podle vaší značky",
@@ -56,6 +75,8 @@ const cs = {
   },
   work: {
     title: "Naše práce",
+    eyebrow: "Reference",
+    accent: "Projděte si je naživo.",
     sub: "Weby, které jsme navrhli a spustili. Každý si můžete rozkliknout a projít naživo.",
     items: [
       {
@@ -93,7 +114,9 @@ const cs = {
     ],
   },
   reviews: {
-    title: "Co říkají klienti",
+    title: "Co o spolupráci",
+    eyebrow: "Klienti",
+    accent: "říkají klienti.",
     items: [
       {
         quote: "S Karlem jsem spolupracoval na tvorbě webu pro svou osobní značku a s výsledkem jsem moc spokojený. Chtěl jsem na jednom místě představit sebe, své projekty i osobní zájmy a výsledný web to dobře vystihuje. Oceňuji, že se Karel při přípravě zajímal o mou představu a o to, co chci na stránkách prezentovat. Mám radost z webu, který mě vystihuje a zároveň působí profesionálně. Děkuji za spolupráci a Karla rád doporučuji dál! 👍",
@@ -124,6 +147,8 @@ const cs = {
   },
   process: {
     title: "Jak to probíhá",
+    eyebrow: "Spolupráce",
+    accent: "Od poptávky po spuštění.",
     sub: "Čtyři kroky. Žádná překvapení.",
     steps: [
       {
@@ -146,6 +171,8 @@ const cs = {
   },
   pricing: {
     title: "Balíčky",
+    eyebrow: "Ceník",
+    accent: "Bez skrytých položek.",
     sub: "Orientační ceny, ať víte, do čeho jdete. Přesnou částku pošleme v nabídce.",
     from: "od",
     tabs: { web: "Web", care: "Péče" },
@@ -210,6 +237,8 @@ const cs = {
   },
   faq: {
     title: "Časté dotazy",
+    eyebrow: "FAQ",
+    accent: "Na co se ptáte.",
     items: [
       {
         q: "Jak dlouho to trvá?",
@@ -284,8 +313,10 @@ const en: Dictionary = {
       { label: "Pricing", href: "#cenik" },
       { label: "Questions", href: "#faq" },
     ],
-    cta: "Work with us",
+    cta: "Write to us",
     menu: "Open menu",
+    prev: "Previous",
+    next: "Next",
     skip: "Skip to content",
   },
   hero: {
@@ -295,9 +326,26 @@ const en: Dictionary = {
     sub: "No agency. You talk directly to the people building your site. Live in two to three weeks.",
     primary: "Write to us",
     previews: "Websites we built for our clients",
+    badge: "Websites · E-shops · Redesigns · Apps",
+    brief: {
+      title: "Describe your project",
+      text: "A few sentences are enough. We'll reply by e-mail with a proposal and a price.",
+      tag: "Free",
+      placeholder: "E.g. I need a website for a café with a menu and bookings…",
+      send: "Continue",
+    },
+    latest: {
+      title: "Our latest work",
+      text: "Websites we launched recently.",
+      tag: "Work",
+      all: "All projects",
+    },
+    clients: "Websites already live",
   },
   services: {
     title: "What we'll do for you",
+    eyebrow: "Services",
+    accent: "From design to management.",
     sub: "Websites, e-shops, redesigns and web apps. We design, build, launch and look after them, so you don't have to find a designer, a developer and an admin separately.",
     design: {
       title: "Design that fits your brand",
@@ -326,6 +374,8 @@ const en: Dictionary = {
   },
   work: {
     title: "Our work",
+    eyebrow: "Work",
+    accent: "Browse them live.",
     sub: "Websites we designed and launched. Open any of them and browse it live.",
     items: [
       {
@@ -364,6 +414,8 @@ const en: Dictionary = {
   },
   reviews: {
     title: "What clients say",
+    eyebrow: "Clients",
+    accent: "about working with us.",
     items: [
       {
         quote: "I worked with Karel on a website for my personal brand and I'm very happy with the result. I wanted to present myself, my projects and my personal interests in one place, and the website captures that well. I appreciate that Karel took an interest in my vision and in what I wanted to show on the site. I'm glad to have a website that represents me and looks professional at the same time. Thanks for the collaboration, and I'm happy to recommend Karel! 👍",
@@ -394,6 +446,8 @@ const en: Dictionary = {
   },
   process: {
     title: "How it works",
+    eyebrow: "Process",
+    accent: "From inquiry to launch.",
     sub: "Four steps. No surprises.",
     steps: [
       {
@@ -416,6 +470,8 @@ const en: Dictionary = {
   },
   pricing: {
     title: "Packages",
+    eyebrow: "Pricing",
+    accent: "No hidden items.",
     sub: "Indicative prices, so you know what you're getting into. The exact amount comes with the quote.",
     from: "from",
     tabs: { web: "Website", care: "Care" },
@@ -480,6 +536,8 @@ const en: Dictionary = {
   },
   faq: {
     title: "Questions",
+    eyebrow: "FAQ",
+    accent: "What people ask us.",
     items: [
       {
         q: "How long does it take?",

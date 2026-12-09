@@ -1,51 +1,36 @@
 "use client"
 
-import { useRef } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
+import { motion } from "framer-motion"
 import { useI18n } from "@/lib/i18n"
 import { SectionHeading } from "@/components/section-heading"
 
 export function Process() {
   const { t } = useI18n()
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] })
-  const progress = useTransform(scrollYProgress, [0, 1], [0, 1])
+  const p = t.process
 
   return (
     <section id="proces" className="py-24 px-4 scroll-mt-24">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading title={t.process.title} sub={t.process.sub} />
+        <SectionHeading eyebrow={p.eyebrow} title={p.title} accent={p.accent} sub={p.sub} />
 
-        <div ref={ref} className="relative">
-          {/* Progress line (desktop: horizontal, mobile: vertical) */}
-          <div className="hidden lg:block absolute top-6 left-6 right-6 h-px bg-zinc-800">
-            <motion.div style={{ scaleX: progress }} className="h-full bg-ember origin-left" />
-          </div>
-          <div className="lg:hidden absolute top-6 bottom-6 left-6 w-px bg-zinc-800">
-            <motion.div style={{ scaleY: progress }} className="w-full h-full bg-ember origin-top" />
-          </div>
-
-          <ol className="grid grid-cols-1 lg:grid-cols-4 gap-10 lg:gap-6">
-            {t.process.steps.map((step, index) => (
-              <motion.li
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="relative pl-20 lg:pl-0"
-              >
-                <div className="absolute left-0 top-0 lg:static w-12 h-12 rounded-full bg-zinc-950 border border-zinc-700 flex items-center justify-center tabular-nums text-sm text-white lg:mb-8">
-                  0{index + 1}
-                </div>
-                <div className="lg:pr-4">
-                  <h3 className="font-display text-xl font-semibold text-white mb-2">{step.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{step.text}</p>
-                </div>
-              </motion.li>
-            ))}
-          </ol>
-        </div>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {p.steps.map((step, index) => (
+            <motion.li
+              key={step.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              className="relative p-6 rounded-2xl bg-zinc-900/80 border border-white/[0.08]"
+            >
+              <span className="inline-flex h-7 items-center px-3 rounded-full bg-ember/10 text-ember text-xs font-semibold tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-5 font-display text-lg font-semibold text-white">{step.title}</h3>
+              <p className="mt-2 text-sm text-zinc-400 leading-relaxed">{step.text}</p>
+            </motion.li>
+          ))}
+        </ol>
       </div>
     </section>
   )

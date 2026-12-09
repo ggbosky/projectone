@@ -22,7 +22,7 @@ export function LanguageToggle({ className }: { className?: string }) {
     <div
       role="group"
       aria-label="Language"
-      className={cn("relative inline-flex items-center p-0.5 rounded-full bg-zinc-900 border border-zinc-800", className)}
+      className={cn("relative inline-flex items-center p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.08]", className)}
     >
       {locales.map(({ id, label, Flag }) => (
         <button
@@ -32,12 +32,12 @@ export function LanguageToggle({ className }: { className?: string }) {
           aria-pressed={locale === id}
           aria-label={label}
           title={label}
-          className="relative p-1.5 rounded-full"
+          className="relative p-1.5 rounded-md"
         >
           {locale === id && (
             <motion.span
               layoutId="lang-toggle"
-              className="absolute inset-0 bg-zinc-700 rounded-full"
+              className="absolute inset-0 bg-white/10 rounded-md"
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
             />
           )}
@@ -81,9 +81,9 @@ export function Navbar() {
       initial={{ y: -100, opacity: 0 }}
       animate={hidden ? { y: "-150%", opacity: 0 } : { y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl"
+      className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl"
     >
-      <nav className="relative flex items-center justify-between pl-5 pr-2 py-2 rounded-full bg-zinc-950/85 backdrop-blur-xl border border-zinc-800 shadow-2xl shadow-black/40">
+      <nav className="relative flex items-center justify-between pl-5 pr-2.5 py-2.5 rounded-2xl bg-zinc-900/75 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_50px_-20px_rgb(0_0_0/0.8)]">
         <a href="#top" aria-label="Project Two">
           <Logo />
         </a>
@@ -93,7 +93,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="px-4 py-2 text-sm text-zinc-400 hover:text-ember transition-colors duration-200"
+              className="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors duration-200"
             >
               {item.label}
             </a>
@@ -102,9 +102,8 @@ export function Navbar() {
 
         <div className="hidden lg:flex items-center gap-2">
           <LanguageToggle />
-          <ButtonLink href="#kontakt" className="h-9 px-4 text-sm">
+          <ButtonLink href="#kontakt" variant="light" className="h-9 px-4 text-sm rounded-lg">
             {t.nav.cta}
-            <ArrowUpRight className="w-4 h-4" />
           </ButtonLink>
         </div>
 
@@ -128,20 +127,20 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden absolute top-full left-0 right-0 mt-2 p-3 rounded-3xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-800"
+            className="lg:hidden absolute top-full left-0 right-0 mt-2 p-3 rounded-2xl bg-zinc-900/95 backdrop-blur-xl border border-white/[0.08]"
           >
             <div className="flex flex-col gap-1">
               {t.nav.items.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="px-4 py-3 text-base text-zinc-300 hover:text-ember rounded-2xl transition-colors"
+                  className="px-4 py-3 text-base font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] rounded-xl transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
                 </a>
               ))}
-              <ButtonLink href="#kontakt" className="mt-2 h-12" onClick={() => setMobileMenuOpen(false)}>
+              <ButtonLink href="#kontakt" className="mt-2 h-12 rounded-xl" onClick={() => setMobileMenuOpen(false)}>
                 {t.nav.cta}
                 <ArrowUpRight className="w-4 h-4" />
               </ButtonLink>

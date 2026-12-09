@@ -1,15 +1,17 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight, Check, Instagram, Mail, ShieldCheck } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 import { site } from "@/lib/site"
 import { buttonClasses } from "@/components/button-link"
+import { BRIEF_EVENT, type Brief } from "@/components/hero"
+import { Eyebrow } from "@/components/section-heading"
 import { cn } from "@/lib/utils"
 
 const inputClasses =
-  "w-full rounded-2xl bg-zinc-950/60 border border-zinc-800 px-4 py-3.5 text-white placeholder:text-zinc-600 outline-none focus:border-zinc-600 focus:ring-4 focus:ring-ember/10 transition"
+  "w-full rounded-xl bg-zinc-950/60 border border-white/[0.08] px-4 py-3.5 text-base text-white placeholder:text-zinc-600 outline-none focus:border-ember/60 transition-colors"
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: string }) {
   return (
@@ -18,8 +20,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "px-4 py-2 rounded-full text-sm border transition-colors",
-        active ? "bg-white text-zinc-950 border-white" : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white",
+        "h-9 px-3.5 rounded-full text-sm font-semibold border transition-colors",
+        active ? "bg-ember text-zinc-950 border-ember" : "bg-white/[0.04] border-white/10 text-zinc-300 hover:border-white/25",
       )}
     >
       {children}
@@ -33,6 +35,21 @@ export function Contact() {
   const [types, setTypes] = useState<number[]>([])
   const [budget, setBudget] = useState<number | null>(null)
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
+  const message = useRef<HTMLTextAreaElement>(null)
+
+  // The hero brief box hands its text and chosen types over to this form.
+  useEffect(() => {
+    const onBrief = (e: Event) => {
+      const { message: text, types: picked } = (e as CustomEvent<Brief>).detail
+      setStatus("idle")
+      if (picked.length) setTypes(picked)
+      requestAnimationFrame(() => {
+        if (message.current && text) message.current.value = text
+      })
+    }
+    window.addEventListener(BRIEF_EVENT, onBrief)
+    return () => window.removeEventListener(BRIEF_EVENT, onBrief)
+  }, [])
 
   function toggleType(index: number) {
     setTypes((prev) => (prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]))
@@ -88,15 +105,17 @@ export function Contact() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="lg:pt-6"
         >
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white mb-6 text-balance">
-            {c.title} <span className="text-ember">{c.titleAccent}</span>
+          <Eyebrow className="mb-4">{t.footer.contactTitle}</Eyebrow>
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-white mb-6 text-balance">
+            {c.title}
+            <span className="block text-ember">{c.titleAccent}</span>
           </h2>
           <p className="text-lg text-zinc-400 leading-relaxed mb-10 max-w-md">{c.sub}</p>
 
           <div className="space-y-3">
             <p className="text-sm text-zinc-500">{c.direct}</p>
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-white hover:text-ember transition-colors w-fit">
-              <span className="w-10 h-10 rounded-full border border-zinc-800 flex items-center justify-center">
+              <span className="w-10 h-10 rounded-xl bg-ember/10 text-ember flex items-center justify-center">
                 <Mail className="w-4 h-4" />
               </span>
               <span className="font-display text-lg">{site.email}</span>
@@ -107,7 +126,7 @@ export function Contact() {
               rel="noopener"
               className="flex items-center gap-3 text-white hover:text-ember transition-colors w-fit"
             >
-              <span className="w-10 h-10 rounded-full border border-zinc-800 flex items-center justify-center">
+              <span className="w-10 h-10 rounded-xl bg-ember/10 text-ember flex items-center justify-center">
                 <Instagram className="w-4 h-4" />
               </span>
               <span className="font-display text-lg">{site.instagram.handle}</span>
@@ -120,7 +139,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-3xl border border-zinc-800 bg-zinc-900/60 backdrop-blur p-6 sm:p-8"
+          className="relative rounded-2xl border border-white/[0.08] bg-zinc-900/80 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)] p-6 sm:p-8"
         >
           <AnimatePresence mode="wait">
             {status === "sent" ? (
@@ -142,7 +161,7 @@ export function Contact() {
                   </a>
                   .
                 </p>
-                <button type="button" onClick={reset} className={buttonClasses("outline", "h-11 px-6")}>
+                <button type="button" onClick={reset} className={buttonClasses("tint", "h-11 px-6")}>
                   {c.again}
                 </button>
               </motion.div>
@@ -195,6 +214,7 @@ export function Contact() {
                 <label className="block">
                   <span className="sr-only">{c.message}</span>
                   <textarea
+                    ref={message}
                     name="message"
                     required
                     rows={5}
@@ -218,7 +238,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className={buttonClasses("primary", "w-full h-14 text-base")}
+                  className={buttonClasses("primary", "w-full h-12 text-base")}
                 >
                   {status === "sending" ? c.sending : c.send}
                   <ArrowRight className="w-5 h-5" />

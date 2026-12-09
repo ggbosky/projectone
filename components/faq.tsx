@@ -13,28 +13,30 @@ export function Faq() {
 
   return (
     <section id="faq" className="py-24 px-4 scroll-mt-24">
-      <div className="max-w-3xl mx-auto">
-        <SectionHeading title={t.faq.title} />
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-x-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} accent={t.faq.accent} />
+        </div>
 
-        <div className="divide-y divide-zinc-800 border-y border-zinc-800">
+        <div className="flex flex-col gap-3">
           {t.faq.items.map((item, index) => {
             const isOpen = open === index
             return (
-              <div key={index}>
+              <div key={index} className="rounded-2xl bg-zinc-900/80 border border-white/[0.08] px-5 sm:px-6">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : index)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-${index}`}
-                  className="w-full flex items-center justify-between gap-6 py-6 text-left group"
+                  className="w-full flex items-center justify-between gap-6 py-5 text-left group"
                 >
-                  <span className="font-display text-lg font-medium text-white group-hover:text-zinc-300 transition-colors">
+                  <span className="font-display text-lg font-semibold text-white group-hover:text-zinc-300 transition-colors">
                     {item.q}
                   </span>
                   <span
                     className={cn(
                       "shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300",
-                      isOpen ? "bg-ember border-ember text-zinc-950 rotate-45" : "border-zinc-700 text-zinc-400",
+                      isOpen ? "bg-ember border-ember text-zinc-950 rotate-45" : "bg-white/[0.04] border-white/10 text-zinc-400",
                     )}
                   >
                     <Plus className="w-4 h-4" />
@@ -50,7 +52,7 @@ export function Faq() {
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 pr-14 text-zinc-400 leading-relaxed">{item.a}</p>
+                      <p className="pb-5 pr-12 text-zinc-400 leading-relaxed">{item.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
