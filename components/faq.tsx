@@ -12,11 +12,9 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="py-24 px-4 scroll-mt-24">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-x-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading title={t.faq.title} className="md:grid-cols-1" />
-        </div>
+    <section id="faq" className="py-20 sm:py-24 px-4 scroll-mt-24 border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading title={t.faq.title} />
 
         <div className="flex flex-col gap-3">
           {t.faq.items.map((item, index) => {
@@ -52,7 +50,7 @@ export function Faq() {
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 pr-12 text-zinc-400 leading-relaxed">{item.a}</p>
+                      <p className="pb-5 pr-12 max-w-3xl text-zinc-400 leading-relaxed">{item.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

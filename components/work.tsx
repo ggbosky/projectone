@@ -11,18 +11,20 @@ export function Work() {
   const { t } = useI18n()
 
   return (
-    <section id="prace" className="py-24 px-4 scroll-mt-24">
+    <section id="prace" className="pb-20 sm:pb-24 px-4 scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <SectionHeading title={t.work.title} sub={t.work.sub} />
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-          {t.work.items.map((item) => (
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12">
+          {t.work.items.map((item, i) => (
               <motion.li
                 key={item.name}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                // the newest project leads across the full width, the rest pair up below
+                className={i === 0 ? "md:col-span-2" : undefined}
               >
                 <a
                   href={item.url}
@@ -35,7 +37,7 @@ export function Work() {
                       src={item.image}
                       alt={item.name}
                       loading="lazy"
-                      className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                      className={`w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] ${i === 0 ? "aspect-[16/10] md:aspect-[21/9]" : "aspect-[16/10]"}`}
                     />
                   </span>
                   <span className="block">

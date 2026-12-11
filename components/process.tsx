@@ -9,7 +9,7 @@ export function Process() {
   const p = t.process
 
   return (
-    <section id="proces" className="py-24 px-4 scroll-mt-24">
+    <section id="proces" className="py-20 sm:py-24 px-4 scroll-mt-24 border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto">
         <SectionHeading title={p.title} sub={p.sub} />
 

@@ -10,7 +10,7 @@ export function Services() {
   const items = [s.design, s.dev, s.responsive, s.speed, s.seo, s.care]
 
   return (
-    <section id="sluzby" className="py-24 px-4 scroll-mt-24">
+    <section id="sluzby" className="py-20 sm:py-24 px-4 scroll-mt-24 border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto">
         <SectionHeading title={s.title} sub={s.sub} />
 

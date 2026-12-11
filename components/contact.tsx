@@ -89,8 +89,7 @@ export function Contact() {
           className="lg:pt-6"
         >
           <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-white mb-6 text-balance">
-            {c.title}
-            <span className="block text-ember">{c.titleAccent}</span>
+            {c.title} {c.titleAccent}
           </h2>
           <p className="text-lg text-zinc-400 leading-relaxed mb-10 max-w-md">{c.sub}</p>
 

@@ -16,7 +16,7 @@ export function Pricing() {
   const plans = t.pricing[tab]
 
   return (
-    <section id="cenik" className="py-24 px-4 scroll-mt-24">
+    <section id="cenik" className="py-20 sm:py-24 px-4 scroll-mt-24 border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto">
         <SectionHeading title={t.pricing.title} sub={t.pricing.sub} className="mb-10" />
 

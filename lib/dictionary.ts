@@ -27,7 +27,6 @@ const cs = {
     secondary: "Prohlédnout projekty",
     facts: ["Weby od 10 000 Kč", "Online za 2–3 týdny", "Nabídka zdarma"],
     proof: "Weby od nás už mají Matěj Kolb, Finelia, ALDA a Boží kytky.",
-    previews: "Weby našich klientů",
   },
   services: {
     title: "Co pro vás uděláme",
@@ -308,7 +307,6 @@ const en: Dictionary = {
     secondary: "See our projects",
     facts: ["Websites from $500", "Live in 2–3 weeks", "Free quote"],
     proof: "Matěj Kolb, Finelia, ALDA and Boží kytky already have a website from us.",
-    previews: "Our clients' websites",
   },
   services: {
     title: "What we'll do for you",
