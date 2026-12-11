@@ -5,7 +5,6 @@ import { I18nProvider } from "@/lib/i18n"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { Services } from "@/components/services"
-import { Work } from "@/components/work"
 import { Reviews } from "@/components/reviews"
 import { Process } from "@/components/process"
 import { Pricing } from "@/components/pricing"
@@ -20,7 +19,6 @@ export default function Home() {
         <Navbar />
         <main id="obsah" className="min-h-screen bg-zinc-950">
           <Hero />
-          <Work />
           <Services />
           <Process />
           <Pricing />

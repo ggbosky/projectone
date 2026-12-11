@@ -52,7 +52,7 @@ export function Hero() {
       </div>
 
       {/* Real client sites drifting past; hover pauses, reduced motion stops it */}
-      <div className="group/strip mt-16 sm:mt-20 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div id="prace" className="group/strip mt-16 sm:mt-20 scroll-mt-28 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
         <ul className="flex w-max gap-5 animate-marquee group-hover/strip:[animation-play-state:paused]">
           {[...t.work.items, ...t.work.items].map((item, i) => (
             <li key={i} aria-hidden={i >= t.work.items.length} className="w-[280px] sm:w-[400px] shrink-0">
@@ -60,7 +60,15 @@ export function Hero() {
                 <span className="block overflow-hidden rounded-xl border border-white/[0.08] bg-zinc-900">
                   <img src={item.image} alt={item.name} className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                 </span>
-                <span className="mt-2.5 block text-sm text-zinc-400 group-hover:text-white transition-colors">{item.name}</span>
+                <span className="mt-3 flex items-center gap-2">
+                  <span className="font-medium text-white group-hover:text-ember transition-colors">{item.name}</span>
+                  {"tag" in item && (
+                    <span className="inline-flex h-5 items-center px-2 rounded-full border border-white/10 text-[11px] text-zinc-400 whitespace-nowrap">
+                      {item.tag}
+                    </span>
+                  )}
+                </span>
+                <span className="block text-sm text-zinc-500">{item.type}</span>
               </a>
             </li>
           ))}
