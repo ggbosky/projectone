@@ -12,15 +12,15 @@ export function Hero() {
   const h = t.hero
 
   return (
-    <section id="top" className="px-4 pt-36 sm:pt-48 pb-16 sm:pb-24">
-      <div key={locale} className="max-w-6xl mx-auto">
+    <section id="top" className="pt-36 sm:pt-48 pb-16 sm:pb-24 overflow-x-clip">
+      <div key={locale} className="px-4 max-w-6xl mx-auto">
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease }}
-          className="font-display font-semibold tracking-[-0.025em] leading-[0.98] text-[3.1rem] sm:text-7xl lg:text-[7rem] text-white text-balance"
+          className="font-display font-extrabold tracking-[-0.035em] leading-[0.95] text-[3.1rem] sm:text-7xl lg:text-[7.25rem] text-white text-balance"
         >
-          {h.title} <span className="text-zinc-500">{h.title2}</span>
+          {h.title} <span className="text-ember">{h.title2}</span>
         </motion.h1>
 
         <motion.div
@@ -49,6 +49,22 @@ export function Hero() {
             <p className="text-sm text-zinc-500">{h.facts.join(" · ")}</p>
           </div>
         </motion.div>
+      </div>
+
+      {/* Real client sites drifting past; hover pauses, reduced motion stops it */}
+      <div className="group/strip mt-16 sm:mt-20 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <ul className="flex w-max gap-5 animate-marquee group-hover/strip:[animation-play-state:paused]">
+          {[...t.work.items, ...t.work.items].map((item, i) => (
+            <li key={i} aria-hidden={i >= t.work.items.length} className="w-[280px] sm:w-[400px] shrink-0">
+              <a href={item.url} target="_blank" rel="noopener" tabIndex={i >= t.work.items.length ? -1 : 0} className="group block">
+                <span className="block overflow-hidden rounded-xl border border-white/[0.08] bg-zinc-900">
+                  <img src={item.image} alt={item.name} className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                </span>
+                <span className="mt-2.5 block text-sm text-zinc-400 group-hover:text-white transition-colors">{item.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

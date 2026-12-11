@@ -5,7 +5,7 @@ import { dictionaries } from "@/lib/dictionary"
 import "./globals.css"
 
 // Brand fonts are self-hosted in /public/fonts (declared in globals.css); warm up the ones above the fold.
-const criticalFonts = ["bricolage-grotesque-latin-standard-normal", "bricolage-grotesque-latin-ext-standard-normal", "instrument-sans-latin-standard-normal"]
+const criticalFonts = ["schibsted-grotesk-latin-wght-normal", "schibsted-grotesk-latin-ext-wght-normal"]
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://projectwo.com"),
