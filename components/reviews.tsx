@@ -13,7 +13,7 @@ export function Reviews() {
       <div className="max-w-6xl mx-auto">
         <SectionHeading title={r.title} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="md:columns-2 gap-5">
           {r.items.map((review, index) => (
             <motion.figure
               key={review.name}
@@ -21,10 +21,10 @@ export function Reviews() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: (index % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col p-6 sm:p-7 rounded-2xl bg-zinc-900/80 border border-white/[0.08] shadow-[0_24px_50px_-30px_rgb(0_0_0/0.9)]"
+              className="break-inside-avoid mb-5 flex flex-col p-6 sm:p-7 rounded-2xl bg-zinc-900/80 border border-white/[0.08] shadow-[0_24px_50px_-30px_rgb(0_0_0/0.9)]"
             >
-              <blockquote className="flex-1 text-lg text-zinc-200 leading-relaxed text-pretty">{review.quote}</blockquote>
-              <figcaption className="mt-6 pt-5 border-t border-white/[0.06] flex items-center gap-3">
+              <blockquote className="text-lg text-zinc-200 leading-relaxed text-pretty">{review.quote}</blockquote>
+              <figcaption className="mt-5 pt-5 border-t border-white/[0.06] flex items-center gap-3">
                 <img src={review.photo} alt="" className="w-11 h-11 rounded-full object-cover object-top bg-white shrink-0" />
                 <div className="min-w-0">
                   <div className="font-display font-semibold text-white">{review.name}</div>
