@@ -15,7 +15,7 @@ export function Faq() {
     <section id="faq" className="py-24 px-4 scroll-mt-24">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-x-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} accent={t.faq.accent} />
+          <SectionHeading title={t.faq.title} className="md:grid-cols-1" />
         </div>
 
         <div className="flex flex-col gap-3">

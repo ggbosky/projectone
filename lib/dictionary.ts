@@ -8,45 +8,29 @@ const cs = {
   },
   nav: {
     items: [
-      { label: "Služby", href: "#sluzby" },
       { label: "Naše práce", href: "#prace" },
+      { label: "Služby", href: "#sluzby" },
       { label: "Proces", href: "#proces" },
       { label: "Ceník", href: "#cenik" },
       { label: "Časté dotazy", href: "#faq" },
     ],
-    cta: "Napsat nám",
+    cta: "Poslat zadání",
     menu: "Otevřít menu",
     prev: "Předchozí",
     next: "Další",
     skip: "Přeskočit na obsah",
   },
   hero: {
-    line1: "Váš web",
-    line2: "postavíme",
-    accent: "osobně",
-    sub: "Žádná agentura. Píšete přímo lidem, kteří na vašem webu dělají. Za dva až tři týdny je online.",
-    primary: "Napsat nám",
-    previews: "Ukázky webů našich klientů",
-    badge: "Weby · E-shopy · Redesign · Aplikace",
-    brief: {
-      title: "Popište svůj projekt",
-      text: "Pár vět stačí. Ozveme se e-mailem s návrhem a cenou.",
-      tag: "Zdarma",
-      placeholder: "Např. potřebuji web pro kavárnu s menu a rezervacemi…",
-      send: "Pokračovat",
-    },
-    latest: {
-      title: "Naše poslední práce",
-      text: "Weby, které jsme nedávno spustili.",
-      tag: "Reference",
-      all: "Všechny projekty",
-    },
-    clients: "Weby, které už běží",
+    title: "Weby a e-shopy pro živnostníky, firmy a osobní značky.",
+    sub: "Navrhneme je, postavíme a spustíme na vaší doméně, většinou do 2–3 týdnů. Celou dobu si píšete přímo s lidmi, kteří na webu pracují.",
+    primary: "Poslat zadání",
+    secondary: "Prohlédnout projekty",
+    facts: ["Weby od 10 000 Kč", "Online za 2–3 týdny", "Nabídka zdarma"],
+    proof: "Weby od nás už mají Matěj Kolb, Finelia, ALDA a Boží kytky.",
+    previews: "Weby našich klientů",
   },
   services: {
     title: "Co pro vás uděláme",
-    eyebrow: "Služby",
-    accent: "Od návrhu po správu.",
     sub: "Weby, e-shopy, redesigny i webové aplikace. Navrhneme je, postavíme, spustíme a postaráme se o ně, takže nemusíte zvlášť shánět grafika, programátora a správce.",
     design: {
       title: "Design podle vaší značky",
@@ -75,9 +59,7 @@ const cs = {
   },
   work: {
     title: "Naše práce",
-    eyebrow: "Reference",
-    accent: "Projděte si je naživo.",
-    sub: "Weby, které jsme navrhli a spustili. Každý si můžete rozkliknout a projít naživo.",
+    sub: "Weby, které jsme navrhli a spustili. Každý si můžete otevřít a projít naživo.",
     items: [
       {
         name: "Matěj Kolb",
@@ -114,9 +96,7 @@ const cs = {
     ],
   },
   reviews: {
-    title: "Co o spolupráci",
-    eyebrow: "Klienti",
-    accent: "říkají klienti.",
+    title: "Co říkají klienti",
     items: [
       {
         quote: "S Karlem jsem spolupracoval na tvorbě webu pro svou osobní značku a s výsledkem jsem moc spokojený. Chtěl jsem na jednom místě představit sebe, své projekty i osobní zájmy a výsledný web to dobře vystihuje. Oceňuji, že se Karel při přípravě zajímal o mou představu a o to, co chci na stránkách prezentovat. Mám radost z webu, který mě vystihuje a zároveň působí profesionálně. Děkuji za spolupráci a Karla rád doporučuji dál! 👍",
@@ -147,9 +127,7 @@ const cs = {
   },
   process: {
     title: "Jak to probíhá",
-    eyebrow: "Spolupráce",
-    accent: "Od poptávky po spuštění.",
-    sub: "Čtyři kroky. Žádná překvapení.",
+    sub: "Od první zprávy po spuštění na vaší doméně.",
     steps: [
       {
         title: "Poptávka",
@@ -157,7 +135,7 @@ const cs = {
       },
       {
         title: "Návrh a cena",
-        text: "Pošleme vám strukturu webu, vizuální směr a přesnou cenu. Bez skrytých položek.",
+        text: "Pošleme vám strukturu webu, vizuální směr a přesnou cenu.",
       },
       {
         title: "Stavba",
@@ -171,8 +149,6 @@ const cs = {
   },
   pricing: {
     title: "Balíčky",
-    eyebrow: "Ceník",
-    accent: "Bez skrytých položek.",
     sub: "Orientační ceny, ať víte, do čeho jdete. Přesnou částku pošleme v nabídce.",
     from: "od",
     tabs: { web: "Web", care: "Péče" },
@@ -237,8 +213,6 @@ const cs = {
   },
   faq: {
     title: "Časté dotazy",
-    eyebrow: "FAQ",
-    accent: "Na co se ptáte.",
     items: [
       {
         q: "Jak dlouho to trvá?",
@@ -255,6 +229,14 @@ const cs = {
       {
         q: "Používáte šablony?",
         a: "Někdy. Když je to pro vás rychlejší a levnější, vyjdeme z hotového základu a předěláme ho. Jindy začneme od nuly. Vždycky vám řekneme, co z toho platí.",
+      },
+      {
+        q: "Co od vás budeme potřebovat?",
+        a: "Logo, fotky a texty, pokud je máte, a přístup k doméně. Co chybí, probereme v nabídce.",
+      },
+      {
+        q: "Co se děje po spuštění?",
+        a: "Web vám předáme a ukážeme, jak si ho upravovat. Hosting, zálohy a další úpravy můžeme převzít v některém z balíčků péče.",
       },
       {
         q: "Co když už web mám?",
@@ -307,45 +289,29 @@ const en: Dictionary = {
   },
   nav: {
     items: [
-      { label: "Services", href: "#sluzby" },
       { label: "Work", href: "#prace" },
+      { label: "Services", href: "#sluzby" },
       { label: "Process", href: "#proces" },
       { label: "Pricing", href: "#cenik" },
       { label: "Questions", href: "#faq" },
     ],
-    cta: "Write to us",
+    cta: "Send your brief",
     menu: "Open menu",
     prev: "Previous",
     next: "Next",
     skip: "Skip to content",
   },
   hero: {
-    line1: "Your website,",
-    line2: "built",
-    accent: "personally",
-    sub: "No agency. You talk directly to the people building your site. Live in two to three weeks.",
-    primary: "Write to us",
-    previews: "Websites we built for our clients",
-    badge: "Websites · E-shops · Redesigns · Apps",
-    brief: {
-      title: "Describe your project",
-      text: "A few sentences are enough. We'll reply by e-mail with a proposal and a price.",
-      tag: "Free",
-      placeholder: "E.g. I need a website for a café with a menu and bookings…",
-      send: "Continue",
-    },
-    latest: {
-      title: "Our latest work",
-      text: "Websites we launched recently.",
-      tag: "Work",
-      all: "All projects",
-    },
-    clients: "Websites already live",
+    title: "Websites and e-shops for freelancers, businesses and personal brands.",
+    sub: "We design them, build them and launch them on your domain, usually within 2–3 weeks. The whole time you talk directly to the people working on your site.",
+    primary: "Send your brief",
+    secondary: "See our projects",
+    facts: ["Websites from $500", "Live in 2–3 weeks", "Free quote"],
+    proof: "Matěj Kolb, Finelia, ALDA and Boží kytky already have a website from us.",
+    previews: "Our clients' websites",
   },
   services: {
     title: "What we'll do for you",
-    eyebrow: "Services",
-    accent: "From design to management.",
     sub: "Websites, e-shops, redesigns and web apps. We design, build, launch and look after them, so you don't have to find a designer, a developer and an admin separately.",
     design: {
       title: "Design that fits your brand",
@@ -374,8 +340,6 @@ const en: Dictionary = {
   },
   work: {
     title: "Our work",
-    eyebrow: "Work",
-    accent: "Browse them live.",
     sub: "Websites we designed and launched. Open any of them and browse it live.",
     items: [
       {
@@ -414,8 +378,6 @@ const en: Dictionary = {
   },
   reviews: {
     title: "What clients say",
-    eyebrow: "Clients",
-    accent: "about working with us.",
     items: [
       {
         quote: "I worked with Karel on a website for my personal brand and I'm very happy with the result. I wanted to present myself, my projects and my personal interests in one place, and the website captures that well. I appreciate that Karel took an interest in my vision and in what I wanted to show on the site. I'm glad to have a website that represents me and looks professional at the same time. Thanks for the collaboration, and I'm happy to recommend Karel! 👍",
@@ -446,9 +408,7 @@ const en: Dictionary = {
   },
   process: {
     title: "How it works",
-    eyebrow: "Process",
-    accent: "From inquiry to launch.",
-    sub: "Four steps. No surprises.",
+    sub: "From the first message to launch on your domain.",
     steps: [
       {
         title: "Inquiry",
@@ -456,7 +416,7 @@ const en: Dictionary = {
       },
       {
         title: "Proposal & price",
-        text: "We send the site structure, visual direction and exact price. No hidden items.",
+        text: "We send the site structure, visual direction and exact price.",
       },
       {
         title: "Building",
@@ -470,8 +430,6 @@ const en: Dictionary = {
   },
   pricing: {
     title: "Packages",
-    eyebrow: "Pricing",
-    accent: "No hidden items.",
     sub: "Indicative prices, so you know what you're getting into. The exact amount comes with the quote.",
     from: "from",
     tabs: { web: "Website", care: "Care" },
@@ -536,8 +494,6 @@ const en: Dictionary = {
   },
   faq: {
     title: "Questions",
-    eyebrow: "FAQ",
-    accent: "What people ask us.",
     items: [
       {
         q: "How long does it take?",
@@ -554,6 +510,14 @@ const en: Dictionary = {
       {
         q: "Do you use templates?",
         a: "Sometimes. When it's faster and cheaper for you, we start from a ready base and rework it. Other times we start from scratch. We always tell you which it is.",
+      },
+      {
+        q: "What will you need from me?",
+        a: "Your logo, photos and copy if you have them, and access to your domain. Anything missing we'll cover in the quote.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "We hand the site over and show you how to edit it. Hosting, backups and further changes can be covered by one of our care plans.",
       },
       {
         q: "What if I already have a website?",

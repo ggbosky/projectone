@@ -20,11 +20,11 @@ export default function Home() {
         <Navbar />
         <main id="obsah" className="min-h-screen bg-zinc-950">
           <Hero />
-          <Services />
           <Work />
-          <Reviews />
+          <Services />
           <Process />
           <Pricing />
+          <Reviews />
           <Faq />
           <Contact />
         </main>

@@ -1,13 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState, type FormEvent } from "react"
+import { useState, type FormEvent } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight, Check, Instagram, Mail, ShieldCheck } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 import { site } from "@/lib/site"
 import { buttonClasses } from "@/components/button-link"
-import { BRIEF_EVENT, type Brief } from "@/components/hero"
-import { Eyebrow } from "@/components/section-heading"
 import { cn } from "@/lib/utils"
 
 const inputClasses =
@@ -35,21 +33,6 @@ export function Contact() {
   const [types, setTypes] = useState<number[]>([])
   const [budget, setBudget] = useState<number | null>(null)
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
-  const message = useRef<HTMLTextAreaElement>(null)
-
-  // The hero brief box hands its text and chosen types over to this form.
-  useEffect(() => {
-    const onBrief = (e: Event) => {
-      const { message: text, types: picked } = (e as CustomEvent<Brief>).detail
-      setStatus("idle")
-      if (picked.length) setTypes(picked)
-      requestAnimationFrame(() => {
-        if (message.current && text) message.current.value = text
-      })
-    }
-    window.addEventListener(BRIEF_EVENT, onBrief)
-    return () => window.removeEventListener(BRIEF_EVENT, onBrief)
-  }, [])
 
   function toggleType(index: number) {
     setTypes((prev) => (prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]))
@@ -105,7 +88,6 @@ export function Contact() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="lg:pt-6"
         >
-          <Eyebrow className="mb-4">{t.footer.contactTitle}</Eyebrow>
           <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-white mb-6 text-balance">
             {c.title}
             <span className="block text-ember">{c.titleAccent}</span>
@@ -214,7 +196,6 @@ export function Contact() {
                 <label className="block">
                   <span className="sr-only">{c.message}</span>
                   <textarea
-                    ref={message}
                     name="message"
                     required
                     rows={5}

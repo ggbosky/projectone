@@ -18,7 +18,7 @@ export function Pricing() {
   return (
     <section id="cenik" className="py-24 px-4 scroll-mt-24">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading eyebrow={t.pricing.eyebrow} title={t.pricing.title} accent={t.pricing.accent} sub={t.pricing.sub} className="mb-10" />
+        <SectionHeading title={t.pricing.title} sub={t.pricing.sub} className="mb-10" />
 
         <div className="flex mb-12">
           <div className="inline-flex items-center p-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
