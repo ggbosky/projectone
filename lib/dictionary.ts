@@ -60,6 +60,7 @@ const cs = {
   work: {
     title: "Naše práce",
     sub: "Weby, které jsme navrhli a spustili. Každý si můžete otevřít a projít naživo.",
+    open: "Otevřít web",
     items: [
       {
         name: "Matěj Kolb",
@@ -341,6 +342,7 @@ const en: Dictionary = {
   work: {
     title: "Our work",
     sub: "Websites we designed and launched. Open any of them and browse it live.",
+    open: "Visit site",
     items: [
       {
         name: "Matěj Kolb",
